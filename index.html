@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Makilala Karaoke</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1E1916;color:#F6EEDC;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:28px;margin:0 0 10px;color:#F6D644}p{margin:6px 0;color:#d9cdbf}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#F6D644;margin:0 4px;animation:b 1.2s infinite}.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}@keyframes b{50%{opacity:.2}}</style></head>
+<body><main><h1 id="h">Kanta tayo!</h1><p id="m">Opening the karaoke...</p><p id="d"><span class="dot"></span><span class="dot"></span><span class="dot"></span></p></main>
+<script>
+(function () {
+  // Only a table name and its signature are passed on, nothing else from the address.
+  var s = new URLSearchParams(location.search), table = s.get('table') || '', k = s.get('k') || '';
+  var q = (/^[A-Za-z0-9-]{1,8}$/.test(table) && /^[a-f0-9]{12}$/.test(k)) ? '?table=' + encodeURIComponent(table) + '&k=' + k : '';
+  var tries = 0;
+  function say(h, m) { document.getElementById('h').textContent = h; document.getElementById('m').textContent = m; }
+  function again(h, m) { say(h, m); tries++; setTimeout(go, tries < 6 ? 8000 : 20000); }
+  function go() {
+    fetch('target.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
+      if (!t || !t.on || !/^https:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(t.url || '')) { again('Karaoke isn\u2019t on right now', 'Sandali lang! Ask your server, or keep this page open and it tries again by itself.'); return; }
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
+      fetch(t.url + '/api/ping', { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function () {
+        clearTimeout(timer); location.replace(t.url + '/' + q);
+      }).catch(function () { clearTimeout(timer); again('Karaoke is getting ready', 'Sandali lang! This page tries again by itself in a few seconds.'); });
+    }).catch(function () { again('Karaoke is getting ready', 'Sandali lang! This page tries again by itself in a few seconds.'); });
+  }
+  go();
+})();
+</script></body></html>
