@@ -1,6 +1,6 @@
 {
- "on": false,
- "url": "",
+ "on": true,
+ "url": "https://authentication-receivers-sites-browse.trycloudflare.com",
  "lan": "http://192.168.10.176:3000",
- "updatedAt": "2026-12-30T16:06:53.040Z"
+ "updatedAt": "2026-12-30T16:06:56.843Z"
 }
