@@ -1,6 +1,6 @@
 {
- "on": true,
- "url": "https://springs-reported-half-bridge.trycloudflare.com",
- "lan": "http://192.168.10.176:3000",
- "updatedAt": "2026-12-31T22:49:47.302Z"
+ "on": false,
+ "url": "",
+ "lan": "http://192.168.10.177:3000",
+ "updatedAt": "2027-01-02T15:09:39.460Z"
 }
