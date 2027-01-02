@@ -1,6 +1,6 @@
 {
- "on": false,
- "url": "",
+ "on": true,
+ "url": "https://gravity-combination-graphics-expo.trycloudflare.com",
  "lan": "http://192.168.10.177:3000",
- "updatedAt": "2027-01-02T15:09:39.460Z"
+ "updatedAt": "2027-01-02T15:09:43.602Z"
 }
